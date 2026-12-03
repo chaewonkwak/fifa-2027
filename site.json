@@ -9,10 +9,31 @@
   "indexnow_key": "e87768b65939292212f4339baa50f1b9",
   "bing_site_auth": "550DEF8F01A4B7B300E4DCC11617AE37",
   "nav": [
-    ["Schedule", "/schedule/"],
-    ["Host cities", "/#cities"],
-    ["Kickoff times", "/kickoff-times/"],
-    ["Tickets", "/tickets/"],
-    ["Teams", "/teams/"]
-  ]
+    [
+      "Schedule",
+      "/schedule/"
+    ],
+    [
+      "Host cities",
+      "/#cities"
+    ],
+    [
+      "Kickoff times",
+      "/kickoff-times/"
+    ],
+    [
+      "Tickets",
+      "/tickets/"
+    ],
+    [
+      "Teams",
+      "/teams/"
+    ],
+    [
+      "Articles",
+      "/articles/"
+    ]
+  ],
+  "articles_since": "2026-11-23",
+  "_note_articles": "2026-12-02: /articles/ lists every type: article page published on or after articles_since (launch was 2026-11-22). New posts are linked only from this list."
 }

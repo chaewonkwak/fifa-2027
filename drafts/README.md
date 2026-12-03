@@ -12,7 +12,7 @@
    ```bash
    python3 build.py && python3 check_site.py
    ```
-6. 홈이나 관련 페이지에 이 글로 가는 링크를 넣을지 정한다. 기존 페이지를 고치는 것이므로 그 페이지가 실험 중(동결)인지 먼저 확인한다 (seo-agent `report.py`의 Frozen URLs). 링크가 없으면 `check_site.py`가 고아 페이지로 막는다
+6. **링크는 넣지 않는다 (2026-12-02부터).** 새 글(`type: article`, `published` ≥ `site.json` `articles_since`)은 빌드가 `/articles/` 목록에 자동으로 넣고, 그 목록이 메뉴에 연결돼 있다. 기존 페이지(특히 동결·런칭 페이지)를 고칠 필요가 없다. `check_site.py`는 목록 링크를 들어오는 링크로 인정하고, 목록에 빠진 글은 막는다
 7. 배포 (로컬 빌드 → 검사 → 커밋 → 푸시. Cloudflare는 커밋된 `dist/`를 그대로 올린다. `README.md` 배포 방식):
    ```bash
    git status            # 섞이면 안 되는 파일이 없는지 (deploy.sh는 git add -A)

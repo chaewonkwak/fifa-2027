@@ -209,17 +209,42 @@ def render(meta: dict, body_md: str, url: str) -> str:
     return page
 
 
+# ---------- article list (/articles/, 2026-12-02) ----------
+# Every post published after launch (type: article, published >= site.json articles_since) is listed on
+# the page whose front matter says `template: article-list`. New posts get their inbound link here,
+# so no other page has to be edited when a post is published. The list page's `updated` (and sitemap
+# lastmod) becomes the newest listed post's publish date when that is later than its own front matter.
+
+def listed_articles(entries: list[tuple[Path, dict]]) -> list[tuple[str, dict]]:
+    since = SITE.get("articles_since", "")
+    out = [(url_for(path), meta) for path, meta in entries
+           if meta.get("type") == "article" and meta.get("published", "") >= since and since]
+    return sorted(out, key=lambda x: (x[1].get("published", ""), x[0]), reverse=True)
+
+
+def article_list_md(items: list[tuple[str, dict]]) -> str:
+    lines = []
+    for url, meta in items:
+        lines.append(f"- [{meta['h1']}]({url}) — {meta['published']}. {meta['description']}")
+    return "\n".join(lines) if lines else "No articles yet."
+
+
 def build() -> list[dict]:
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(STATIC, DIST)
     pages = []
-    for path in sorted(CONTENT.rglob("*.md")):
-        meta, body = parse_page(path)
+    entries = [(path, *parse_page(path)) for path in sorted(CONTENT.rglob("*.md"))]
+    items = listed_articles([(path, meta) for path, meta, _ in entries])
+    for path, meta, body in entries:
         url = url_for(path)
         for req in ("title", "h1", "description", "updated", "published"):
             if req not in meta and url != "/404/":
                 raise SystemExit(f"{path}: missing front matter '{req}'")
+        if meta.get("template") == "article-list":
+            body = body.replace("{{ARTICLE_LIST}}", article_list_md(items))
+            newest = max([meta["updated"]] + [m["published"] for _, m in items])
+            meta = {**meta, "updated": newest}
         dest = out_path(url)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(meta, body, url), encoding="utf-8")
@@ -239,6 +264,7 @@ def build() -> list[dict]:
     (DIST / "pages.json").write_text(json.dumps(
         [{"url": base + p["url"], "published": p["meta"].get("published"), "updated": p["meta"].get("updated"),
           "template": p["meta"].get("template", "")} for p in listed], indent=1))
+    (DIST / "articles.json").write_text(json.dumps([u for u, _ in items], indent=1))
     print(f"built {len(pages)} pages -> dist/ ({len(listed)} in sitemap)")
     return pages
 

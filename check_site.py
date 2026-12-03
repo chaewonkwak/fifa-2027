@@ -11,7 +11,9 @@ BLOCKERS (must be fixed before deploying)
     any noindex/noarchive/nocache/nosnippet, missing disclaimer, invalid JSON-LD,
     or Article dateModified different from the visible "Updated" date
   - a broken internal link or #anchor
-  - an orphan: a sitemap page (except /) that no other page links to
+  - an orphan: a sitemap page (except /) that no other page links to (the /articles/ list counts;
+    since 2026-12-02 new posts are linked only from there)
+  - a post-launch article (published >= site.json articles_since) missing from the /articles/ list
   - IndexNow key file missing or wrong, X-Robots-Tag in _headers, 404 page missing noindex
 WARNINGS
   - city pages more than 15% longer/shorter than the city average (they are an experiment group)
@@ -138,6 +140,20 @@ def main():
         rel = md.relative_to(CONTENT).with_suffix("")
         u = "/" if rel.as_posix() == "index" else f"/{rel.as_posix()}/"
         updated[u] = front_matter(md)
+
+    # generated list page (/articles/): its updated date comes from the build (newest listed post),
+    # and every post-launch article must be on it (that list is how new posts get their inbound link)
+    pj = json.loads((DIST / "pages.json").read_text()) if (DIST / "pages.json").exists() else []
+    for e in pj:
+        if e.get("template") == "article-list":
+            u = e["url"].replace(BASE, "", 1)
+            if u in updated:
+                updated[u] = {**updated[u], "updated": e["updated"]}
+    listed_articles = set(json.loads((DIST / "articles.json").read_text())) if (DIST / "articles.json").exists() else set()
+    since = SITE.get("articles_since", "")
+    for u, meta in updated.items():
+        if since and meta.get("type") == "article" and meta.get("published", "") >= since and u not in listed_articles:
+            blockers.append(f"{u} is a post-launch article but not on the /articles/ list")
 
     titles, descs = {}, {}
     for url, p in pages.items():
