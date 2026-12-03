@@ -7,6 +7,7 @@ BLOCKERS (must be fixed before deploying)
   - any VERIFY note or VERIFY_ placeholder left in content/ or site.json
   - robots.txt missing, blocking crawlers, or not pointing at the sitemap
   - sitemap URL without a built page, or lastmod not equal to the page's `updated:` date, or in the future
+    (future = later than both the local date and the UTC date, see latest_allowed_date)
   - a page (except 404) with != 1 <h1>, empty/duplicate <title> or description, wrong canonical,
     any noindex/noarchive/nocache/nosnippet, missing disclaimer, invalid JSON-LD,
     or Article dateModified different from the visible "Updated" date
@@ -104,13 +105,26 @@ def url_of(html_path: Path) -> str:
     return "/" + rel[: -len("index.html")]
 
 
+def latest_allowed_date(now_local: dt.date | None = None, now_utc: dt.date | None = None) -> str:
+    """Latest date that is not "in the future" for lastmod checks (2026-12-03 fix).
+
+    The local date alone blocked a deploy at 22:25 US Eastern on 2026-12-02 when the page carried the
+    UTC date (2026-12-03). The publishing pipeline runs in GitHub Actions on UTC and dates posts in US
+    Eastern time, and a person may deploy from any time zone. So the bound is the later of the local and
+    the UTC date: a date that is already "today" somewhere we deploy from is accepted, anything later is
+    still blocked. No extra day of slack beyond that."""
+    now_local = now_local or dt.date.today()
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc).date()
+    return max(now_local, now_utc).isoformat()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", action="store_true", help="VERIFY notes become warnings")
     args = ap.parse_args()
     if not DIST.exists():
         sys.exit("dist/ missing: run python3 build.py first")
-    today = dt.date.today().isoformat()
+    today = latest_allowed_date()
 
     # 1. VERIFY notes
     sink = warnings if args.draft else blockers
