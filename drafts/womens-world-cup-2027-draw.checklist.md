@@ -1,5 +1,7 @@
 # 확인 목록 — /womens-world-cup-2027-draw/ (Q010, 조 추첨 전 해설, E001 후보)
 
+> **2026-12-08 갱신: VERIFY 2개 해소 (사람 지원 — Claude 브라우저로 FIFA 원문 확인).** 포트 4개 팀 목록 + 8개 조(A~H)·조당 4팀: fifa.com "Pot allocation for Women's World Cup 2027 draws confirmed" (2026-12-07). 브라질 조별 3경기는 inside.fifa.com 2026-11-11 보도자료(에이전트 fetch로 본문 읽음)에 있어 그 출처 줄로 유지. VERIFY 0, 관문 dry-run auto, 임시 빌드 + check_site 0 blocker
+
 > drafts/는 빌드되지 않는다. 사람용. 출처 등급 규칙: seo-agent `docs/CONTENT_LAB.md` 2-1.
 > **목표: 12-11 추첨 전에 발행.** 슬롯: 2026-W50-P1-1 = 12-08 19:29 ET (12-09 00:29 UTC), 2026-W50-P1-2 = 12-10 19:25 ET (12-11 00:25 UTC). 둘 다 추첨(12-11 11:30 ET) 전.
 > **VERIFY 2개가 남아 있으면 슬롯 관문이 PR로 보내고, 머지된 초안이 다시 막히면 그 슬롯은 발행하지 않는다.** → 아래 0번을 채우고 VERIFY 주석을 지운 뒤 main에 머지해야 슬롯에서 자동 발행된다.
