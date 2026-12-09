@@ -13,8 +13,8 @@ image_kind: none
 target_query: women's world cup 2027 draw
 source_of_idea: human
 experiment: E001
-published: 2026-12-08
-updated: 2026-12-08
+published: 2026-12-09
+updated: 2026-12-09
 ---
 The final draw for the FIFA Women's World Cup Brazil 2027 takes place on **Friday 11 December 2026 at 13:30 local time** at the Museum of Modern Art (MAM) in Rio de Janeiro. That is 16:30 UTC and 11:30 a.m. Eastern Time. Thirty-two teams go into four pots of eight and are drawn into eight groups of four. Hosts Brazil are already placed in Group A, and FIFA's rules decide which teams can and cannot meet in the group stage.
 

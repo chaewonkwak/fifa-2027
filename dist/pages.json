@@ -8,7 +8,7 @@
  {
   "url": "https://fifa-2027.pages.dev/articles/",
   "published": "2026-12-02",
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "template": "article-list"
  },
  {
@@ -129,6 +129,12 @@
   "url": "https://fifa-2027.pages.dev/what-is-fifa-2027/",
   "published": "2026-11-22",
   "updated": "2026-11-22",
+  "template": ""
+ },
+ {
+  "url": "https://fifa-2027.pages.dev/womens-world-cup-2027-draw/",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
   "template": ""
  },
  {
