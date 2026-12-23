@@ -29,7 +29,7 @@ The 2027 Women's World Cup in Brazil has 32 teams and 64 matches, played in eigh
 
 ## Step 1: the group stage
 
-The 32 teams are split into four pots of eight and drawn into eight groups. Each group gets one team from each pot, so every group has four teams. Hosts Brazil are placed in Group A. For how the draw works, see our [draw explainer](/womens-world-cup-2027-draw/).
+The 32 teams are split into four pots of eight and drawn into eight groups. Each group gets one team from each pot, so every group has four teams. Hosts Brazil are placed in Group A. Our draw explainer, listed with our other [articles](/articles/), covers how the draw works.
 
 Our own calculation: in a group of four, every team plays the other three once, so each group has six matches, and eight groups have 48 matches. That leaves 16 of the 64 matches for the knockout rounds.
 
@@ -52,13 +52,14 @@ The draw also sets two separate pathways to the semi-finals. FIFA says the top t
 | Bronze final | São Paulo |
 | Final | Maracanã, Rio de Janeiro |
 
-Brazil's own three group matches are already set: Thursday 24 June at the Maracanã, Tuesday 29 June at Arena Itaquera in São Paulo, and Sunday 4 July at the Estádio Nacional in Brasília. For every date, see the [match schedule](/schedule/); for the cities on a map, see the [host cities map](/host-cities-map/).
+Brazil's own three group matches are already set: Thursday 24 June at the Maracanã, Tuesday 29 June at Arena Itaquera in São Paulo, and Sunday 4 July at the Estádio Nacional in Brasília. For every date, see the [match schedule](/schedule/). The host cities map is in the [articles](/articles/) list.
 
 ## What is not known yet
 
-FIFA says the next version of the match schedule follows the final draw. Until then, the dates of each knockout round are not confirmed on the pages we checked. Terms such as extra time and penalty shoot-out are explained in our [glossary](/womens-world-cup-glossary/).
+FIFA says the next version of the match schedule follows the final draw. Until then, the dates of each knockout round are not confirmed on the pages we checked. Terms such as extra time and penalty shoot-out are explained in our glossary, also in the [articles](/articles/) list.
 
 ## Sources
 
 - FIFA: [FIFA Women's World Cup 2027 champions to lift trophy at Maracanã as match schedule unveiled](https://inside.fifa.com/en/news/womens-world-cup-2027-brazil-maracana-match-schedule-unveiled), 20 August 2026, 32 teams, 64 matches, eight host cities, at least seven matches per city, knockout rounds, venues for the round of 16, quarter-finals, semi-finals, bronze final and final, Brazil's group matches, next schedule version after the draw — FIFA checked (checked 2026-12-11)
 - FIFA: [One month to go – procedures released for Final Draw for the FIFA Women's World Cup 2027™](https://inside.fifa.com/tournament-organisation/media-releases/one-month-procedures-final-draw-womens-world-cup-2027-brazil), 11 November 2026, four pots of eight, Brazil in Group A, two pathways to the semi-finals, tournament dates 24 June to 25 July 2027 — FIFA checked (checked 2026-12-11)
+- FIFA: [Pot allocation for Women's World Cup 2027 draws confirmed](https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/procedures-pots-final-draw-play-off), 7 December 2026, four pots of eight, Pot 1 drawn into Groups A to H — FIFA checked (checked 2026-12-08) · FIFA original, Claude browser check
