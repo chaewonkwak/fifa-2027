@@ -1,5 +1,7 @@
 # 확인 목록 — /womens-world-cup-2027-groups/ (Q002, 추첨 결과, E001 후보)
 
+> **2026-12-23 갱신: VERIFY 0.** 조 A~H = fifa.com "Everything you need to know" (사람 Claude 브라우저 확인 12-23). 12-07 포트와 대조: 조마다 포트 1·2·3·4에서 1팀씩, 플레이오프 자리 3개(A·D·E)가 Pot 4 자리 — 일치. 조 안 순서는 "FIFA가 적은 순서"로만 씀 (A1~A4 위치라고 쓰지 않음). 관문 dry-run auto, 임시 빌드+check_site 0 blocker. 발행 순서: Q009보다 먼저 (W52-P1-1)
+
 > drafts/는 빌드되지 않는다. 사람용. 에이전트는 fifa.com을 읽지 못한다 (JavaScript 페이지, 빈 응답 2026-12-23).
 
 ## 0. 사람이 FIFA에서 직접 확인할 것 (VERIFY 1개)
