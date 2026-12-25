@@ -8,7 +8,7 @@
  {
   "url": "https://fifa-2027.pages.dev/articles/",
   "published": "2026-12-02",
-  "updated": "2026-12-09",
+  "updated": "2026-12-24",
   "template": "article-list"
  },
  {
@@ -135,6 +135,12 @@
   "url": "https://fifa-2027.pages.dev/womens-world-cup-2027-draw/",
   "published": "2026-12-09",
   "updated": "2026-12-09",
+  "template": ""
+ },
+ {
+  "url": "https://fifa-2027.pages.dev/womens-world-cup-2027-groups/",
+  "published": "2026-12-24",
+  "updated": "2026-12-24",
   "template": ""
  },
  {

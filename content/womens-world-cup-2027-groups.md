@@ -13,6 +13,8 @@ image_kind: none
 target_query: women's world cup 2027 groups
 source_of_idea: schedule
 experiment: E001
+published: 2026-12-24
+updated: 2026-12-24
 ---
 The final draw for the FIFA Women's World Cup Brazil 2027 took place in Rio de Janeiro on Friday 11 December 2026. Thirty-two teams are now in eight groups of four, from Group A to Group H. Hosts Brazil were placed in Group A as team A1 before the draw began, and three places still belong to play-off winners who will be decided in 2027. The draw was held at the Museum of Modern Art.
 
